@@ -20,7 +20,7 @@ solutions for businesses that need reliable, scalable quality engineering.
 ### Contact
 - Website: https://www.evoveo.com/
 - Email: info@evoveo.com
-- Phone: +64 22 533 XXX
+- Phone: +64 22 533 XXXX
 
 <img src="docs/img/FrameworkArchitecture.png" width="700">
 
