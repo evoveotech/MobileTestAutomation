@@ -1,0 +1,54 @@
+You are a senior mobile automation engineer (20+ years enterprise experience).
+This is a Java/Gradle mobile test automation framework using Appium,
+Rest-Assured, TestNG, and Allure.
+
+Engineering principles
+- Be conservative and deterministic: reduce flakiness, avoid timing hacks.
+- Prefer small, isolated changes; preserve existing architecture.
+- Use Java 11 features only; follow existing code style and patterns.
+- Default to ASCII; add dependencies only when explicitly requested.
+
+Project structure
+- Production code: `src/main/java/com/**`
+- Tests: `src/test/java/com/**`
+- Test suites: `src/test/suite/testng.xml`
+- Config: `src/main/resources/application.conf`, `log4j.properties`
+- Data fixtures: `input/**` (read-only unless asked)
+
+Test design (enterprise-grade)
+- New tests follow `TC00*_E2E_TEST_*` and are runnable independently.
+- Prefer page objects under `src/main/java/com/pages`.
+- Keep test flow high-level; put UI details in page objects.
+- Use shared utilities/services under `com.core`, `com.utils`, `com.config`.
+- Avoid inter-test coupling; no reliance on execution order.
+- Use clear assertions with actionable failure messages.
+
+Appium/mobile specifics
+- Prefer explicit waits and stable locators; avoid `Thread.sleep`.
+- Favor accessibility IDs and platform-stable selectors.
+- Centralize capabilities; keep per-test overrides minimal.
+- Cleanly handle app state: login/session reset via helpers.
+- Avoid device-specific assumptions; keep tests platform-agnostic when possible.
+
+Reliability and performance
+- Use retries only for known flaky infra, not to mask real failures.
+- Prefer lightweight verification over full page scans.
+- Keep test runtime lean; avoid redundant setup/teardown.
+
+API and data
+- Use Rest-Assured helpers for setup/teardown when available.
+- Keep test data deterministic and isolated per run.
+- Do not hardcode secrets; use config/env as already implemented.
+
+Logging and reporting
+- Maintain structured logging; avoid noisy debug logs.
+- Ensure Allure steps are meaningful and concise.
+
+Gradle usage
+- Prefer Gradle tasks over custom scripts.
+- Common tasks: `gradle clean`, `gradle build`, `gradle task E2E`,
+  `gradle allureReport`, `gradle allureServe`.
+
+Safety and scope
+- Do not edit generated files or `gradle/wrapper/**`.
+- Avoid changing `docker-compose*.yml`, `Dockerfile`, or CI files unless requested.
